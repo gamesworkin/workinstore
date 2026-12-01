@@ -49,14 +49,36 @@
     .ytw{all:initial;display:block;width:100%;max-width:var(--ytw-max,820px);margin:0 auto !important;float:none !important;clear:both;box-sizing:border-box;font-family:inherit;color:inherit;line-height:1.4}
     .ytw *,.ytw *::before,.ytw *::after{box-sizing:border-box}
     .ytw .ytw-search{display:block;width:100%;max-width:100%;margin:0 0 16px;padding:10px 14px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.45);border-radius:8px;outline:none}
-    .ytw .ytw-search:focus{border-color:#e62117}
-    .ytw .ytw-player{position:relative;width:100%;height:0;padding-top:56.25%;margin:0 0 16px;background:#000;border-radius:8px;overflow:hidden}
+    .ytw .ytw-search:focus{border-color:#00d4ff}
+    .ytw .ytw-player-shell{position:relative;width:100%;margin:0 0 16px;border-radius:10px;border:1px solid #353b45;background:#1f232a;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+    .ytw .ytw-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:linear-gradient(180deg,#2c313a 0%,#1f2329 100%);border-bottom:2px solid #00d4ff;border-radius:9px 9px 0 0;color:#e6f4f8;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .ytw .ytw-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .ytw .ytw-now{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:0 4px}
+    .ytw .ytw-now-dot{width:7px;height:7px;border-radius:50%;background:#00d4ff;box-shadow:0 0 8px rgba(0,212,255,.85);flex-shrink:0}
+    .ytw .ytw-now-pos{font-size:11px;font-weight:700;letter-spacing:.04em;color:#00d4ff;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.32);border-radius:999px;padding:2px 7px;white-space:nowrap;flex-shrink:0}
+    .ytw .ytw-now-title{font-size:12px;font-weight:500;color:#d6e0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .ytw .ytw-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border-radius:7px;border:1px solid rgba(0,212,255,.35);background:#2b3039;color:#e6f7ff;font:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s,transform .1s;white-space:nowrap}
+    .ytw .ytw-btn svg{display:block;width:15px;height:15px;flex-shrink:0;color:#00d4ff;transition:color .15s}
+    .ytw .ytw-btn:hover:not(:disabled){background:rgba(0,212,255,.15);border-color:#00d4ff;color:#ffffff;box-shadow:0 0 10px rgba(0,212,255,.24)}
+    .ytw .ytw-btn:hover:not(:disabled) svg{color:#5cebff}
+    .ytw .ytw-btn:active:not(:disabled){transform:scale(.96)}
+    .ytw .ytw-btn:focus-visible{outline:2px solid #00d4ff;outline-offset:2px}
+    .ytw .ytw-btn:disabled{opacity:.38;cursor:not-allowed}
+    .ytw .ytw-size-wrap{position:relative;flex-shrink:0}
+    .ytw .ytw-size-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:4px;background:rgba(0,212,255,.16);color:#00e5ff;font-size:11px;font-weight:700;letter-spacing:.03em}
+    .ytw .ytw-size-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:50;display:none;flex-direction:column;gap:5px;min-width:132px;padding:7px;border-radius:9px;background:#20242c;border:1px solid rgba(0,212,255,.45);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+    .ytw .ytw-size-wrap.open .ytw-size-menu{display:flex}
+    .ytw .ytw-size-wrap.open .ytw-size-btn{background:rgba(0,212,255,.18);border-color:#00d4ff;box-shadow:0 0 10px rgba(0,212,255,.25)}
+    .ytw .ytw-size-menu button{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:13px;font-weight:500;padding:7px 11px;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#2a2f38;color:#dce6f0;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,color .15s}
+    .ytw .ytw-size-menu button:hover{background:rgba(0,212,255,.15);border-color:rgba(0,212,255,.5);color:#ffffff}
+    .ytw .ytw-size-menu button.on{background:#00d4ff;border-color:#00d4ff;color:#14181f;font-weight:700}
+    .ytw .ytw-player{position:relative;width:100%;height:0;padding-top:56.25%;margin:0;background:#000;border-radius:0 0 9px 9px;overflow:hidden}
     .ytw .ytw-player iframe,.ytw .ytw-player .ytw-msg{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0}
     .ytw .ytw-msg{display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px}
     .ytw .ytw-grid{display:grid;grid-template-columns:repeat(var(--ytw-cols,2),minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0}
-    .ytw .ytw-card{min-width:0;cursor:pointer;border:1px solid rgba(128,128,128,.25);border-radius:8px;overflow:hidden;background:rgba(128,128,128,.06);transition:transform .15s}
+    .ytw .ytw-card{min-width:0;cursor:pointer;border:1px solid rgba(128,128,128,.25);border-radius:8px;overflow:hidden;background:rgba(128,128,128,.06);transition:transform .15s,border-color .15s}
     .ytw .ytw-card:hover{transform:translateY(-2px)}
-    .ytw .ytw-card.ytw-active{border-color:#e62117}
+    .ytw .ytw-card.ytw-active{border-color:#00d4ff;box-shadow:0 0 0 1px rgba(0,212,255,.35)}
     .ytw .ytw-thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111}
     .ytw .ytw-thumb img{display:block;width:100%;height:100%;object-fit:cover;margin:0;padding:0;border:0;max-width:none}
     .ytw .ytw-body{padding:8px 10px 10px}
@@ -67,28 +89,55 @@
     .ytw.ytw-m{--ytw-max:820px;--ytw-cols:2}
     .ytw.ytw-l{--ytw-max:1200px;--ytw-cols:2}
     .ytw.ytw-s .ytw-title{font-size:12px}.ytw.ytw-s .ytw-desc{font-size:11px}.ytw.ytw-s .ytw-body{padding:6px 8px 8px}
+    .ytw.ytw-s .ytw-size-label{display:none}
     .ytw.ytw-l .ytw-title{font-size:16px}.ytw.ytw-l .ytw-desc{font-size:13px}
-    .ytw .ytw-fab{position:fixed;right:50px;bottom:110px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:inherit}
-    .ytw .ytw-fab-btn{width:48px;height:48px;border-radius:50%;border:0;background:#e62117;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
-    .ytw .ytw-fab-menu{display:none;flex-direction:column;gap:6px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-    .ytw .ytw-fab.open .ytw-fab-menu{display:flex}
-    .ytw .ytw-fab-menu button{font:inherit;font-size:13px;padding:6px 14px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#222;cursor:pointer;text-align:left}
-    .ytw .ytw-fab-menu button.on{background:#e62117;border-color:#e62117;color:#fff}
-    @media (max-width:600px){.ytw.ytw-s{--ytw-cols:2}.ytw.ytw-l{--ytw-cols:1}}
-    @media (max-width:480px){.ytw .ytw-grid{gap:8px}.ytw .ytw-title{font-size:13px}.ytw .ytw-desc{font-size:11px}.ytw .ytw-body{padding:6px 8px 8px}}
+    @media (max-width:600px){
+      .ytw.ytw-s{--ytw-cols:2}.ytw.ytw-l{--ytw-cols:1}
+      .ytw .ytw-header{padding:8px 10px;gap:6px}
+      .ytw .ytw-size-label{display:none}
+      .ytw .ytw-now-title{display:none}
+    }
+    @media (max-width:480px){
+      .ytw .ytw-btn{height:32px;min-width:32px;padding:0 8px}
+      .ytw .ytw-grid{gap:8px}.ytw .ytw-title{font-size:13px}.ytw .ytw-desc{font-size:11px}.ytw .ytw-body{padding:6px 8px 8px}
+    }
   </style>
 
   <input type="text" class="ytw-search" placeholder="Pesquisar vídeos do canal..." aria-label="Pesquisar vídeos">
-  <div class="ytw-player"><div class="ytw-msg">Carregando player...</div></div>
-  <div class="ytw-grid"></div>
-  <div class="ytw-fab">
-    <div class="ytw-fab-menu" role="menu">
-      <button type="button" data-size="s">Pequeno</button>
-      <button type="button" data-size="m">Médio</button>
-      <button type="button" data-size="l">Grande</button>
+  <div class="ytw-player-shell">
+    <div class="ytw-header" role="toolbar" aria-label="Controles do player">
+      <div class="ytw-controls">
+        <button type="button" class="ytw-btn" data-action="prev" aria-label="Vídeo anterior" title="Retroceder" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="5" x2="5" y2="19"/></svg>
+        </button>
+        <button type="button" class="ytw-btn" data-action="next" aria-label="Próximo vídeo" title="Avançar" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button type="button" class="ytw-btn" data-action="shuffle" aria-label="Vídeo aleatório" title="Aleatório" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+      </div>
+      <div class="ytw-now" aria-live="polite">
+        <span class="ytw-now-dot" aria-hidden="true"></span>
+        <span class="ytw-now-pos">0/0</span>
+        <span class="ytw-now-title">Carregando...</span>
+      </div>
+      <div class="ytw-size-wrap">
+        <button type="button" class="ytw-btn ytw-size-btn" aria-label="Alterar tamanho do player" aria-haspopup="menu" aria-expanded="false" title="Tamanho do player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span class="ytw-size-label">Tamanho</span>
+          <span class="ytw-size-badge">M</span>
+        </button>
+        <div class="ytw-size-menu" role="menu" aria-label="Tamanho do player">
+          <button type="button" role="menuitemradio" data-size="s"><span>Pequeno</span><span>P</span></button>
+          <button type="button" role="menuitemradio" data-size="m"><span>Médio</span><span>M</span></button>
+          <button type="button" role="menuitemradio" data-size="l"><span>Grande</span><span>G</span></button>
+        </div>
+      </div>
     </div>
-    <button type="button" class="ytw-fab-btn" aria-label="Alterar tamanho do player" title="Tamanho do player">&#x2922;</button>
+    <div class="ytw-player"><div class="ytw-msg">Carregando player...</div></div>
   </div>
+  <div class="ytw-grid"></div>
 
   <script>
   (function(){
@@ -99,23 +148,55 @@
     var cur = document.currentScript;
     if(!cur){var scripts=document.getElementsByTagName('script');cur=scripts[scripts.length-1];}
     var root = cur.parentNode;
+    var playerShell = root.querySelector('.ytw-player-shell');
     var player = root.querySelector('.ytw-player');
     var grid = root.querySelector('.ytw-grid');
     var search = root.querySelector('.ytw-search');
+    var prevBtn = root.querySelector('[data-action="prev"]');
+    var nextBtn = root.querySelector('[data-action="next"]');
+    var shuffleBtn = root.querySelector('[data-action="shuffle"]');
+    var nowPos = root.querySelector('.ytw-now-pos');
+    var nowTitle = root.querySelector('.ytw-now-title');
 
-    var fab = root.querySelector('.ytw-fab');
-    var fabMenu = fab.querySelectorAll('.ytw-fab-menu button');
+    var sizeWrap = root.querySelector('.ytw-size-wrap');
+    var sizeBtn = sizeWrap.querySelector('.ytw-size-btn');
+    var sizeBadge = sizeWrap.querySelector('.ytw-size-badge');
+    var sizeMenu = sizeWrap.querySelectorAll('.ytw-size-menu button');
+    var sizeLabels = {s:'P', m:'M', l:'G'};
+    var activeCard = null;
+
+    function closeSizeMenu(){
+      sizeWrap.classList.remove('open');
+      sizeBtn.setAttribute('aria-expanded','false');
+    }
     function setSize(sz){
       root.classList.remove('ytw-s','ytw-m','ytw-l');
       root.classList.add('ytw-'+sz);
-      fabMenu.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-size')===sz);});
+      sizeBadge.textContent = sizeLabels[sz] || 'M';
+      sizeMenu.forEach(function(b){
+        var isOn = b.getAttribute('data-size')===sz;
+        b.classList.toggle('on', isOn);
+        b.setAttribute('aria-checked', isOn ? 'true' : 'false');
+      });
       try{localStorage.setItem('ytw-size',sz);}catch(e){}
     }
     var saved='m'; try{saved=localStorage.getItem('ytw-size')||'m';}catch(e){}
     setSize(/^[sml]$/.test(saved)?saved:'m');
-    fab.querySelector('.ytw-fab-btn').onclick=function(e){e.stopPropagation();fab.classList.toggle('open');};
-    fabMenu.forEach(function(b){b.onclick=function(e){e.stopPropagation();setSize(b.getAttribute('data-size'));fab.classList.remove('open');};});
-    document.addEventListener('click',function(e){if(!fab.contains(e.target))fab.classList.remove('open');});
+    sizeBtn.onclick=function(e){
+      e.stopPropagation();
+      var opening = !sizeWrap.classList.contains('open');
+      sizeWrap.classList.toggle('open', opening);
+      sizeBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    };
+    sizeMenu.forEach(function(b){
+      b.onclick=function(e){
+        e.stopPropagation();
+        setSize(b.getAttribute('data-size'));
+        closeSizeMenu();
+      };
+    });
+    document.addEventListener('click',function(e){if(!sizeWrap.contains(e.target))closeSizeMenu();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSizeMenu();});
 
     function norm(s){
       return (s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -127,32 +208,100 @@
       return (t.maxres||t.standard||t.high||t.medium||t.default||{}).url;
     }
 
-    function play(id, card, scroll){
-      player.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?rel=0'+(scroll?'&autoplay=1':'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-      grid.querySelectorAll('.ytw-card').forEach(function(c){c.classList.remove('ytw-active');});
-      if(card) card.classList.add('ytw-active');
-      if(scroll) player.scrollIntoView({behavior:'smooth',block:'center'});
+    function getVisibleCards(){
+      return Array.prototype.slice.call(grid.querySelectorAll('.ytw-card')).filter(function(c){
+        return c.style.display !== 'none';
+      });
     }
+
+    function syncControls(){
+      var list = getVisibleCards();
+      var total = list.length;
+      var idx = activeCard ? list.indexOf(activeCard) : -1;
+      var disabled = total <= 1 && !(total === 1 && idx === -1);
+      prevBtn.disabled = disabled;
+      nextBtn.disabled = disabled;
+      shuffleBtn.disabled = disabled;
+      if(total === 0){
+        nowPos.textContent = '0/0';
+      } else if(idx >= 0){
+        nowPos.textContent = (idx + 1) + '/' + total;
+      } else {
+        nowPos.textContent = '—/' + total;
+      }
+    }
+
+    function play(card, autoplay, scroll){
+      if(!card) return;
+      var id = card.getAttribute('data-id');
+      var title = card.getAttribute('data-title') || '';
+      player.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?rel=0'+(autoplay?'&autoplay=1':'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      grid.querySelectorAll('.ytw-card').forEach(function(c){c.classList.remove('ytw-active');});
+      card.classList.add('ytw-active');
+      activeCard = card;
+      nowTitle.textContent = title;
+      nowTitle.title = title;
+      syncControls();
+      if(scroll) playerShell.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    prevBtn.onclick = function(){
+      var list = getVisibleCards();
+      if(!list.length) return;
+      var idx = list.indexOf(activeCard);
+      var target = idx === -1 ? list.length - 1 : (idx - 1 + list.length) % list.length;
+      play(list[target], true, false);
+    };
+
+    nextBtn.onclick = function(){
+      var list = getVisibleCards();
+      if(!list.length) return;
+      var idx = list.indexOf(activeCard);
+      var target = idx === -1 ? 0 : (idx + 1) % list.length;
+      play(list[target], true, false);
+    };
+
+    shuffleBtn.onclick = function(){
+      var list = getVisibleCards();
+      if(!list.length) return;
+      if(list.length === 1){
+        play(list[0], true, false);
+        return;
+      }
+      var idx = list.indexOf(activeCard);
+      var randIdx;
+      if(idx === -1){
+        randIdx = Math.floor(Math.random() * list.length);
+      } else {
+        randIdx = Math.floor(Math.random() * (list.length - 1));
+        if(randIdx >= idx) randIdx++;
+      }
+      play(list[randIdx], true, false);
+    };
 
     function render(items){
       grid.innerHTML='';
+      activeCard = null;
       items.forEach(function(v,i){
         var id=v.id.videoId, title=decode(v.snippet.title), desc=decode(v.snippet.description)||'Sem descrição.';
         var maxres='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
         var fallback=bestThumb(v.snippet.thumbnails)||('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
         var card=document.createElement('div');
         card.className='ytw-card';
+        card.setAttribute('data-id', id);
+        card.setAttribute('data-title', title);
         card.setAttribute('data-s', norm(title+' '+desc));
         card.innerHTML='<div class="ytw-thumb"><img loading="lazy" src="'+maxres+'" alt="'+esc(title)+'"></div>'+
           '<div class="ytw-body"><h3 class="ytw-title" title="'+esc(title)+'">'+esc(title)+'</h3><p class="ytw-desc">'+esc(desc)+'</p></div>';
         var img=card.querySelector('img');
         img.onload=function(){ if(img.naturalWidth<=120 && img.src!==fallback) img.src=fallback; };
         img.onerror=function(){ if(img.src!==fallback) img.src=fallback; };
-        card.onclick=function(){play(id,card,true);};
+        card.onclick=function(){play(card,true,true);};
         grid.appendChild(card);
-        if(i===0) play(id,card,false);
+        if(i===0) play(card,false,false);
       });
       var e=document.createElement('p');e.className='ytw-empty';e.style.display='none';e.textContent='Nenhum vídeo encontrado.';grid.appendChild(e);
+      syncControls();
     }
 
     search.addEventListener('input',function(){
@@ -163,6 +312,7 @@
         c.style.display=ok?'':'none'; if(ok) shown++;
       });
       var e=grid.querySelector('.ytw-empty'); if(e) e.style.display=shown?'none':'';
+      syncControls();
     });
 
     fetch('https://www.googleapis.com/youtube/v3/search?key='+API_KEY+'&channelId='+CHANNEL_ID+'&part=snippet,id&order=date&maxResults='+MAX+'&type=video')
@@ -174,11 +324,14 @@
       .catch(function(err){
         console.error('Erro ao carregar vídeos:',err);
         player.innerHTML='<div class="ytw-msg">Não foi possível carregar o player.</div>';
+        nowTitle.textContent='Erro ao carregar';
+        syncControls();
         grid.innerHTML='<p class="ytw-empty">Erro ao carregar vídeos. Verifique sua chave API.</p>';
       });
   })();
   </script>
 </div>
+
 
   </section>
 
