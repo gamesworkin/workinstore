@@ -479,7 +479,7 @@ $("prodForm").onsubmit = async (e) => {
 /* ---------- gerar números (10 dígitos, únicos) ---------- */
 let generated = {}, editingGen = null;
 const SUPORTE_URL = "https://www.workinstore.org/suporte";
-const genText = (n) => `Este é o número do seu pedido ${n}. Para suporte remoto e pós-venda, acesse nosso suporte neste site e cadastre o número do seu pedido ${SUPORTE_URL}`;
+const genText = (n) => `Obrigado por adquirir seu Kit OPL com a Workin'Store! Este é o número do seu pedido ${n}. Para suporte remoto e pós-venda, acesse nosso suporte neste site e cadastre o número do seu pedido ${SUPORTE_URL}`;
 const rand10 = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); return String(1000000000 + ((a[0] * 4294967296 + a[1]) % 9000000000)); };
 /* reserva o número com transação: só grava se ainda não existir (nunca repete) */
 async function reserveNumber(data) {
