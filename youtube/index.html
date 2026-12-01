@@ -43,16 +43,17 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="ytw" id="ytw-root">
+    <meta charset="utf-8">
+<div class="ytw ytw-m" id="ytw-root">
   <style>
-    .ytw{all:initial;display:block;width:100%;max-width:100%;box-sizing:border-box;font-family:inherit;color:inherit;line-height:1.4}
+    .ytw{all:initial;display:block;width:100%;max-width:var(--ytw-max,820px);margin:0 auto !important;float:none !important;clear:both;box-sizing:border-box;font-family:inherit;color:inherit;line-height:1.4}
     .ytw *,.ytw *::before,.ytw *::after{box-sizing:border-box}
     .ytw .ytw-search{display:block;width:100%;max-width:100%;margin:0 0 16px;padding:10px 14px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.45);border-radius:8px;outline:none}
     .ytw .ytw-search:focus{border-color:#e62117}
     .ytw .ytw-player{position:relative;width:100%;height:0;padding-top:56.25%;margin:0 0 16px;background:#000;border-radius:8px;overflow:hidden}
     .ytw .ytw-player iframe,.ytw .ytw-player .ytw-msg{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0}
     .ytw .ytw-msg{display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px}
-    .ytw .ytw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0}
+    .ytw .ytw-grid{display:grid;grid-template-columns:repeat(var(--ytw-cols,2),minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0}
     .ytw .ytw-card{min-width:0;cursor:pointer;border:1px solid rgba(128,128,128,.25);border-radius:8px;overflow:hidden;background:rgba(128,128,128,.06);transition:transform .15s}
     .ytw .ytw-card:hover{transform:translateY(-2px)}
     .ytw .ytw-card.ytw-active{border-color:#e62117}
@@ -62,12 +63,32 @@
     .ytw .ytw-title{margin:0 0 4px;padding:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ytw .ytw-desc{margin:0;padding:0;font-size:12px;opacity:.75;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-word}
     .ytw .ytw-empty{grid-column:1/-1;text-align:center;opacity:.7;font-size:14px;padding:12px}
+    .ytw.ytw-s{--ytw-max:520px;--ytw-cols:3}
+    .ytw.ytw-m{--ytw-max:820px;--ytw-cols:2}
+    .ytw.ytw-l{--ytw-max:1200px;--ytw-cols:2}
+    .ytw.ytw-s .ytw-title{font-size:12px}.ytw.ytw-s .ytw-desc{font-size:11px}.ytw.ytw-s .ytw-body{padding:6px 8px 8px}
+    .ytw.ytw-l .ytw-title{font-size:16px}.ytw.ytw-l .ytw-desc{font-size:13px}
+    .ytw .ytw-fab{position:fixed;right:120px;bottom:120px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:inherit}
+    .ytw .ytw-fab-btn{width:48px;height:48px;border-radius:50%;border:0;background:#e62117;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+    .ytw .ytw-fab-menu{display:none;flex-direction:column;gap:6px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+    .ytw .ytw-fab.open .ytw-fab-menu{display:flex}
+    .ytw .ytw-fab-menu button{font:inherit;font-size:13px;padding:6px 14px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#222;cursor:pointer;text-align:left}
+    .ytw .ytw-fab-menu button.on{background:#e62117;border-color:#e62117;color:#fff}
+    @media (max-width:600px){.ytw.ytw-s{--ytw-cols:2}.ytw.ytw-l{--ytw-cols:1}}
     @media (max-width:480px){.ytw .ytw-grid{gap:8px}.ytw .ytw-title{font-size:13px}.ytw .ytw-desc{font-size:11px}.ytw .ytw-body{padding:6px 8px 8px}}
   </style>
 
   <input type="text" class="ytw-search" placeholder="Pesquisar vídeos do canal..." aria-label="Pesquisar vídeos">
   <div class="ytw-player"><div class="ytw-msg">Carregando player...</div></div>
   <div class="ytw-grid"></div>
+  <div class="ytw-fab">
+    <div class="ytw-fab-menu" role="menu">
+      <button type="button" data-size="s">Pequeno</button>
+      <button type="button" data-size="m">Médio</button>
+      <button type="button" data-size="l">Grande</button>
+    </div>
+    <button type="button" class="ytw-fab-btn" aria-label="Alterar tamanho do player" title="Tamanho do player">&#x2922;</button>
+  </div>
 
   <script>
   (function(){
@@ -75,11 +96,26 @@
     var CHANNEL_ID = 'UCwgc-ODtpi4OKxnbYGmyTig';           // seu canal
     var MAX = 16;
 
-    var scripts = document.getElementsByTagName('script');
-    var root = scripts[scripts.length-1].parentNode;
+    var cur = document.currentScript;
+    if(!cur){var scripts=document.getElementsByTagName('script');cur=scripts[scripts.length-1];}
+    var root = cur.parentNode;
     var player = root.querySelector('.ytw-player');
     var grid = root.querySelector('.ytw-grid');
     var search = root.querySelector('.ytw-search');
+
+    var fab = root.querySelector('.ytw-fab');
+    var fabMenu = fab.querySelectorAll('.ytw-fab-menu button');
+    function setSize(sz){
+      root.classList.remove('ytw-s','ytw-m','ytw-l');
+      root.classList.add('ytw-'+sz);
+      fabMenu.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-size')===sz);});
+      try{localStorage.setItem('ytw-size',sz);}catch(e){}
+    }
+    var saved='m'; try{saved=localStorage.getItem('ytw-size')||'m';}catch(e){}
+    setSize(/^[sml]$/.test(saved)?saved:'m');
+    fab.querySelector('.ytw-fab-btn').onclick=function(e){e.stopPropagation();fab.classList.toggle('open');};
+    fabMenu.forEach(function(b){b.onclick=function(e){e.stopPropagation();setSize(b.getAttribute('data-size'));fab.classList.remove('open');};});
+    document.addEventListener('click',function(e){if(!fab.contains(e.target))fab.classList.remove('open');});
 
     function norm(s){
       return (s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
